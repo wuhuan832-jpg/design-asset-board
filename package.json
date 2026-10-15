@@ -1,7 +1,7 @@
 {
   "name": "design-asset-board",
   "productName": "素材板",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Personal Windows app for local design image library, boards, and annotations.",
   "main": "src/main.js",
   "scripts": {

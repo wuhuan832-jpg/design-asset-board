@@ -39,7 +39,7 @@ let importWatcher;
 let importing = false;
 let boardClipboard = null;
 const boardWindows = new Map();
-let currentWindowTheme = "palette-b";
+let currentWindowTheme = "dark-cyan";
 let stateWriteQueue = Promise.resolve();
 let appQuitInProgress = false;
 let appQuitReady = false;
@@ -53,7 +53,7 @@ const WINDOW_THEMES = {
 };
 
 function getWindowTheme(themeName = currentWindowTheme) {
-  return WINDOW_THEMES[themeName] || WINDOW_THEMES["palette-b"];
+  return WINDOW_THEMES[themeName] || WINDOW_THEMES["dark-cyan"];
 }
 
 function applyWindowTheme(win, themeName = currentWindowTheme) {
@@ -1120,7 +1120,7 @@ ipcMain.handle("window:set-always-on-top", async (event, enabled) => {
 });
 
 ipcMain.handle("window:set-theme", async (_event, themeName) => {
-  applyWindowThemeToAll(String(themeName || "palette-b"));
+  applyWindowThemeToAll(String(themeName || "dark-cyan"));
   return true;
 });
 

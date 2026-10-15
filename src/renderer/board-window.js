@@ -11,11 +11,11 @@ const els = {
 function applyFloatingTheme() {
   try {
     const settings = JSON.parse(localStorage.getItem("assetBoardSettings") || "{}");
-    document.body.dataset.theme = settings.theme || "palette-b";
+    document.body.dataset.theme = settings.theme || "dark-cyan";
     api.setWindowTheme?.(document.body.dataset.theme);
   } catch {
-    document.body.dataset.theme = "palette-b";
-    api.setWindowTheme?.("palette-b");
+    document.body.dataset.theme = "dark-cyan";
+    api.setWindowTheme?.("dark-cyan");
   }
 }
 

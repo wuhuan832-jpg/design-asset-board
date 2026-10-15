@@ -64,7 +64,7 @@ async function main() {
   const client = await connect();
   try {
     const response = await client.evaluate(`(async () => {
-      for (let attempt = 0; attempt < 200 && !state.library.settings.libraryPath; attempt += 1) {
+      for (let attempt = 0; attempt < 200 && (typeof state === "undefined" || !state.library.settings.libraryPath); attempt += 1) {
         await new Promise((resolve) => setTimeout(resolve, 50));
       }
       if (!state.library.settings.libraryPath) throw new Error("Library initialization timed out");
@@ -98,6 +98,7 @@ async function main() {
       const dockRect = dock?.getBoundingClientRect();
       const areaRect = area?.getBoundingClientRect();
       const result = {
+        theme: document.body.dataset.theme,
         boardId: board.id,
         workspaceMode: state.workspaceMode,
         activeBoardId: state.activeBoardId,
@@ -118,6 +119,7 @@ async function main() {
     if (response.exceptionDetails) throw new Error(response.exceptionDetails.exception?.description || response.exceptionDetails.text);
     const result = response.result.value;
     const valid = result.workspaceMode === "boards"
+      && (!isPackaged || result.theme === "dark-cyan")
       && result.activeBoardId === result.boardId
       && !result.dockHidden
       && result.dockWidth > 0

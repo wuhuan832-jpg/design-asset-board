@@ -91,7 +91,7 @@ const state = {
 };
 
 const defaultAppSettings = {
-  theme: "palette-b",
+  theme: "dark-cyan",
   shortcuts: {
     undo: "Ctrl+Z",
     copy: "Ctrl+C",
